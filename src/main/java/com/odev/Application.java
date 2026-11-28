@@ -5,6 +5,7 @@ import com.odev.model.PcaResult;
 import com.odev.service.DataLoaderService;
 import com.odev.service.PcaService;
 import com.odev.service.PreprocessingService;
+import com.odev.service.VisualizationService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.boot.SpringApplication;
@@ -16,6 +17,7 @@ public class Application implements CommandLineRunner {
     @Autowired DataLoaderService loader;
     @Autowired PreprocessingService prep;
     @Autowired PcaService pca;
+    @Autowired VisualizationService viz;
 
     public static void main(String[] args) {
         SpringApplication.run(Application.class, args);
@@ -36,5 +38,9 @@ public class Application implements CommandLineRunner {
             toplam += r.eigenvalues()[i];
         }
         System.out.println("Özdeğerler toplamı (4 olmalı): " + toplam);
+
+        viz.plotScatter(r, data.labels(), "pca_scatter.png");
+        viz.plotScree(r, "pca_scree.png");
+        System.out.println("Grafikler olusturuldu: pca_scatter.png, pca_scree.png");
     }
 }
