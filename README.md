@@ -6,8 +6,8 @@ Bu proje, Iris veri seti üzerinde **Temel Bileşenler Analizi (PCA)** uygular v
 
 | Ad Soyad | Öğrenci No | Sorumluluk |
 |---|---|---|
-| Zenan Yıldız | (numara) | Veri yükleme, ön işleme, PCA, görselleştirme |
-| (Arkadaşın adı) | (numara) | AOP, loglama, hata yönetimi, performans metrikleri |
+| Zenan Yıldız | (1250505005) | Veri yükleme, ön işleme, PCA, görselleştirme |
+| (Tuğçe Yeniay) | (1250505028) | AOP, loglama, hata yönetimi, performans metrikleri |
 
 ## İçindekiler
 
