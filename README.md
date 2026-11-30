@@ -84,7 +84,7 @@ iris-pca-aop/
 ### Adımlar
 
 ```bash
-git clone https://github.com/KULLANICI_ADI/iris-pca-aop.git
+git clone https://github.com/zenanyildiz34-blip/iris-pca-aop.git
 cd iris-pca-aop
 mvn clean compile
 mvn spring-boot:run
@@ -134,18 +134,40 @@ Setosa türü diğer iki türden net biçimde ayrılırken, versicolor ve virgin
 
 ## AOP Katmanı
 
-> TODO: Bu bölüm AOP kodları tamamlandıktan sonra doldurulacak.
+> AOP (Aspect Oriented Programming), uygulamanın temel işleyişinden bağımsız olan işlemlerin ayrı bir katmanda yönetilmesini sağlar. Bu projede loglama, veri doğrulama, hata yönetimi ve performans ölçümü AOP kullanılarak gerçekleştirilmiştir.
 
-Planlanan aspect'ler:
+### Kullanılan Aspect Sınıfları
 
 | Aspect | Görevi |
 |---|---|
-| `PerformanceAspect` | Metod çağrı sürelerini ölçer, performans metriklerini toplar |
-| `LoggingAspect` | İşlem adımlarını loglar |
-| `ValidationAspect` | Veri doğrulama kontrollerini yapar (boş, NaN, tutarsız satır) |
-| `ExceptionAspect` | Hataları yakalar ve loglar |
+| `PerformanceAspect` | Metotların çalışma sürelerini ölçer ve performans bilgilerini toplar. |
+| `LoggingAspect` | Metotların başlangıç ve bitiş işlemlerini loglar. |
+| `ValidationAspect` | Metotlara gönderilen verilerin geçerliliğini kontrol eder. |
+| `ExceptionAspect` | Oluşan hataları yakalayarak hata türünü ve mesajını loglar. |
 
-Eklenecekler: AOP kavramları (aspect, advice, pointcut, join point) açıklaması, performans tablosu, örnek log çıktıları, hata senaryoları.
+### Performans Ölçümleri
+
+Program çalıştırıldığında temel metotların çalışma süreleri ölçülmüştür.
+
+| Metot | Ölçülen Süre |
+|---|---:|
+| `DataLoaderService.load()` | 1,8082 ms |
+| `PreprocessingService.standardize()` | 0,2093 ms |
+| `PcaService.fit()` | 17,4433 ms |
+
+Ölçümlere göre PCA işlemi, bu çalıştırmada diğer iki işleme kıyasla daha uzun sürmüştür. Performans ölçümleri `MetricsRegistry` aracılığıyla metot çağrı sayısı, toplam süre, ortalama süre ve maksimum süre bilgileriyle takip edilmektedir.
+
+### Veri Doğrulama
+
+`ValidationAspect`, metotlara gönderilen verilerin uygunluğunu kontrol eder. Boş metin gönderilmesi gibi geçersiz durumlarda `DataValidationException` hatası oluşturulur.
+
+### Hata Yönetimi
+
+`ExceptionAspect`, uygulama sırasında meydana gelen hataları izler ve hata türünü ve mesajını loglar. Boş dosya yolu gönderilerek doğrulama mekanizması test edilmiş ve beklenen hata mesajı alınmıştır.
+
+### Loglama
+
+`LoggingAspect`, metotların çalışmaya başlaması, tamamlanması ve hata oluşması gibi aşamaları takip eder. Böylece uygulamanın çalışma süreci izlenebilir hâle gelir. 
 
 ## Notlar
 
