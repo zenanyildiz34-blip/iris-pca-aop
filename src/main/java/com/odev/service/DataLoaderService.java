@@ -3,6 +3,8 @@ package com.odev.service;
 import com.odev.model.IrisData;
 import org.springframework.core.io.ClassPathResource;
 import org.springframework.stereotype.Service;
+import com.odev.aop.Timed;
+import com.odev.aop.ValidateData;
 
 import java.io.BufferedReader;
 import java.io.IOException;
@@ -13,6 +15,8 @@ import java.util.List;
 @Service
 public class DataLoaderService {
 
+    @Timed
+    @ValidateData
     public IrisData load(String path) throws IOException {
         List<double[]> rows = new ArrayList<>();
         List<String> labels = new ArrayList<>();

@@ -43,7 +43,7 @@ public class MetricsRegistry {
             System.out.println("Çağrılma sayısı: " + count);
             System.out.println("Toplam süre (ms): " + total / 1_000_000.0);
             System.out.println("Ortalama süre (ms): " + average / 1_000_000.0);
-            System.out.println("Maksimum süre (ms): " + metric.maxTime.get());
+            System.out.println("Maksimum süre (ms): " + metric.maxTime.get() / 1_000_000.0);
 
         });
     }

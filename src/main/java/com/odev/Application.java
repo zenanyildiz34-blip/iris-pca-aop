@@ -10,6 +10,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
+import com.odev.aop.MetricsRegistry;
 
 @SpringBootApplication
 public class Application implements CommandLineRunner {
@@ -18,6 +19,7 @@ public class Application implements CommandLineRunner {
     @Autowired PreprocessingService prep;
     @Autowired PcaService pca;
     @Autowired VisualizationService viz;
+    @Autowired MetricsRegistry metricsRegistry;
 
     public static void main(String[] args) {
         SpringApplication.run(Application.class, args);
@@ -42,5 +44,6 @@ public class Application implements CommandLineRunner {
         viz.plotScatter(r, data.labels(), "pca_scatter.png");
         viz.plotScree(r, "pca_scree.png");
         System.out.println("Grafikler olusturuldu: pca_scatter.png, pca_scree.png");
+        metricsRegistry.printMetrics();
     }
 }

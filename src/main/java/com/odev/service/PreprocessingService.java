@@ -1,10 +1,14 @@
 package com.odev.service;
 
 import org.springframework.stereotype.Service;
+import com.odev.aop.Timed;
+import com.odev.aop.ValidateData;
 
 @Service
 public class PreprocessingService {
 
+    @Timed
+    @ValidateData
     public double[][] standardize(double[][] X) {
         int n = X.length, d = X[0].length;
         double[][] Z = new double[n][d];

@@ -6,12 +6,16 @@ import org.apache.commons.math3.linear.EigenDecomposition;
 import org.apache.commons.math3.linear.RealMatrix;
 import org.apache.commons.math3.stat.correlation.Covariance;
 import org.springframework.stereotype.Service;
+import com.odev.aop.Timed;
+import com.odev.aop.ValidateData;
 
 import java.util.Arrays;
 
 @Service
 public class PcaService {
 
+    @Timed
+    @ValidateData
     public PcaResult fit(double[][] Z, int k) {
         RealMatrix X = new Array2DRowRealMatrix(Z);
 
